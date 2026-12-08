@@ -1,4 +1,6 @@
+
 "use client";
+
 import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -8,7 +10,7 @@ import { categories, dresses } from "@/lib/dresses";
 
 const PRODUCTS_PER_PAGE = 9;
 
-export default function DressesPage() {
+export default function AbayasPage() {
   const [category, setCategory] = useState("الكل");
   const [sort, setSort] = useState("new");
   const [currentPage, setCurrentPage] = useState(1);
@@ -54,9 +56,9 @@ export default function DressesPage() {
       <Header />
 
       <PageIntro
-        eyebrow="المجموعة كاملة"
-        title="جميع الفساتين"
-        description={`${dresses.length} فستاناً قابلاً للاختيار من مجموعة هاجر دريسز.`}
+        eyebrow="TWINS STORE"
+        title="مجموعة العبايات"
+        description={`${dresses.length} عباية من تشكيلتنا الخليجية، اختاري التصميم الذي يناسب أناقتكِ.`}
       />
 
       <main dir="rtl" className="mx-auto max-w-7xl px-5 py-12 lg:px-10">
@@ -87,7 +89,7 @@ export default function DressesPage() {
             <select
               value={sort}
               onChange={(event) => handleSortChange(event.target.value)}
-              aria-label="ترتيب الفساتين"
+              aria-label="ترتيب العبايات"
               className="w-full border border-[#E8EAE5] bg-white px-4 py-3 text-sm text-[#292B27] outline-none focus:border-[#8D9B83] md:w-auto"
             >
               <option value="new">الترتيب الافتراضي</option>
@@ -104,12 +106,12 @@ export default function DressesPage() {
               ? `عرض ${(currentPage - 1) * PRODUCTS_PER_PAGE + 1} - ${Math.min(
                   currentPage * PRODUCTS_PER_PAGE,
                   filtered.length
-                )} من ${filtered.length} فستان`
-              : "لا توجد فساتين في هذا التصنيف"}
+                )} من ${filtered.length} عباية`
+              : "لا توجد عبايات في هذا التصنيف"}
           </p>
         </div>
 
-        {/* Dresses Grid */}
+        {/* Abayas Grid */}
         {visibleDresses.length > 0 ? (
           <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-3">
             {visibleDresses.map((dress) => (
@@ -119,7 +121,7 @@ export default function DressesPage() {
         ) : (
           <div className="mt-8 flex min-h-48 flex-col items-center justify-center bg-[#F3F5F0] px-5 text-center">
             <h2 className="font-serif text-xl text-[#292B27]">
-              لا توجد فساتين في هذا التصنيف
+              لا توجد عبايات في هذا التصنيف
             </h2>
 
             <button
@@ -127,7 +129,7 @@ export default function DressesPage() {
               onClick={() => handleCategoryChange("الكل")}
               className="mt-4 text-sm text-[#8D9B83] underline underline-offset-4"
             >
-              عرض جميع الفساتين
+              عرض جميع العبايات
             </button>
           </div>
         )}
@@ -135,7 +137,7 @@ export default function DressesPage() {
         {/* Pagination */}
         {totalPages > 1 && (
           <nav
-            aria-label="صفحات الفساتين"
+            aria-label="صفحات العبايات"
             className="mt-12 flex flex-wrap items-center justify-center gap-2"
           >
             <button

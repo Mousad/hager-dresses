@@ -11,9 +11,22 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "هاجر دريسز | فساتين سهرة للتأجير",
+  title: {
+    default: "Twins Store | عبايات خليجية في مصر",
+    template: "%s | Twins Store",
+  },
   description:
-    "اكتشفي مجموعة هاجر دريسز من فساتين السهرة للتأجير في ٦ أكتوبر.",
+    "Twins Store — متجر سوداني يوفر عبايات خليجية في مصر. اكتشفي تشكيلتنا وتواصلي معنا لطلب عبايتك.",
+  applicationName: "Twins Store",
+  metadataBase: new URL("https://www.instagram.com/twins__store_0/"),
+  openGraph: {
+    title: "Twins Store | عبايات خليجية",
+    description:
+      "اكتشفي مجموعة Twins Store من العبايات الخليجية في مصر.",
+    siteName: "Twins Store",
+    locale: "ar_EG",
+    type: "website",
+  },
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
@@ -33,7 +46,7 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <body className={`${cairo.variable} antialiased`}>
         <BookingProvider>{children}</BookingProvider>
-        
+
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

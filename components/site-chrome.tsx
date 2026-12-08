@@ -9,10 +9,9 @@ import {
   Menu,
   X,
   Phone,
-  ArrowUpLeft,
 } from "lucide-react";
 import { FaInstagram } from "react-icons/fa";
-import { GiDress } from "react-icons/gi";
+import { GiClothes } from "react-icons/gi";
 import { useState } from "react";
 import { useBooking } from "@/components/booking-provider";
 
@@ -21,26 +20,25 @@ import { useBooking } from "@/components/booking-provider";
 ========================= */
 
 export function Header({ count: countProp }: { count?: number } = {}) {
-  const { count: bookingCount } = useBooking();
-  const count = countProp ?? bookingCount;
+  const { count: cartCount } = useBooking();
+  const count = countProp ?? cartCount;
   const [open, setOpen] = useState(false);
 
   const mobileLinks = [
     { label: "المنيو", href: "#menu", icon: Menu },
-    { label: "الفساتين", href: "/dresses", icon: GiDress },
+    { label: "العبايات", href: "/abayas", icon: GiClothes },
     { label: "الرئيسية", href: "/", icon: Home },
-    { label: "السلة", href: "/booking", icon: ShoppingBag },
+    { label: "السلة", href: "/cart", icon: ShoppingBag },
     { label: "من نحن", href: "/about", icon: UserRound },
   ];
 
   const menuLinks = [
     { label: "الرئيسية", href: "/" },
-    { label: "جميع الفساتين", href: "/dresses" },
+    { label: "جميع العبايات", href: "/abayas" },
     { label: "الأقسام", href: "/categories" },
     { label: "من نحن", href: "/about" },
     { label: "تواصلي معنا", href: "/contact" },
-    { label: "سياسة التأجير", href: "/rental-policy" },
-    { label: `قائمة الحجز (${count})`, href: "/booking" },
+    { label: `سلة التسوق (${count})`, href: "/cart" },
   ];
 
   return (
@@ -51,15 +49,15 @@ export function Header({ count: countProp }: { count?: number } = {}) {
           {/* Logo */}
           <Link
             href="/"
-            aria-label="Hager Dresses - الرئيسية"
+            aria-label="Twins Store - الرئيسية"
             className="shrink-0 text-center lg:text-right"
           >
             <span className="block font-serif text-[23px] leading-6 tracking-wide text-[#292B27] lg:text-2xl">
-              Hager
+              TWINS 
             </span>
 
             <span className="mt-1 hidden text-[9px] uppercase tracking-[0.34em] text-[#8D9B83] lg:block">
-              DRESSES
+              STORE
             </span>
           </Link>
 
@@ -73,10 +71,10 @@ export function Header({ count: countProp }: { count?: number } = {}) {
             </Link>
 
             <Link
-              href="/dresses"
+              href="/abayas"
               className="transition-colors hover:text-[#8D9B83]"
             >
-              الفساتين
+              العبايات
             </Link>
 
             <Link
@@ -101,10 +99,10 @@ export function Header({ count: countProp }: { count?: number } = {}) {
             </Link>
           </nav>
 
-          {/* Desktop Booking */}
+          {/* Desktop Cart */}
           <Link
-            href="/booking"
-            aria-label={`قائمة الحجز، ${count} فساتين`}
+            href="/cart"
+            aria-label={`سلة التسوق، ${count} منتجات`}
             className="hidden shrink-0 items-center gap-2 rounded-full border border-[#E8EAE5] px-4 py-2.5 text-sm transition-colors hover:border-[#8D9B83] hover:text-[#78866E] lg:flex"
           >
             <span className="relative inline-flex">
@@ -117,7 +115,7 @@ export function Header({ count: countProp }: { count?: number } = {}) {
               )}
             </span>
 
-            <span>قائمة الحجز</span>
+            <span>سلة التسوق</span>
           </Link>
         </div>
       </header>
@@ -131,7 +129,7 @@ export function Header({ count: countProp }: { count?: number } = {}) {
           {mobileLinks.map(({ label, href, icon: Icon }) => {
             const isMenu = href === "#menu";
             const isHome = href === "/";
-            const isCart = href === "/booking";
+            const isCart = href === "/cart";
 
             const content = (
               <span
@@ -174,7 +172,7 @@ export function Header({ count: countProp }: { count?: number } = {}) {
                 key={href}
                 href={href}
                 aria-label={
-                  isCart ? `السلة، ${count} فساتين` : label
+                  isCart ? `السلة، ${count} منتجات` : label
                 }
                 className={`relative flex h-full flex-col items-center justify-center gap-1 transition-colors ${
                   isHome
@@ -210,7 +208,10 @@ export function Header({ count: countProp }: { count?: number } = {}) {
                 onClick={() => setOpen(false)}
                 className="text-center"
               >
-                <span className="block font-serif text-2xl">Hager</span>
+                <span className="block font-serif text-2xl">TWINS</span>
+                <span className="mt-1 block text-[9px] tracking-[0.3em] text-[#8D9B83]">
+                  STORE
+                </span>
               </Link>
 
               <button
@@ -237,15 +238,15 @@ export function Header({ count: countProp }: { count?: number } = {}) {
               ))}
             </nav>
 
-            {/* Booking CTA */}
+            {/* Cart CTA */}
             <Link
-              href="/booking"
+              href="/cart"
               onClick={() => setOpen(false)}
               className="mt-7 flex items-center justify-center gap-3 rounded-lg bg-[#8D9B83] px-5 py-4 text-sm text-white transition-colors hover:bg-[#78866E]"
             >
               <ShoppingBag className="size-5" strokeWidth={1.7} />
 
-              قائمة الحجز
+              سلة التسوق
 
               {count > 0 && (
                 <span className="flex min-h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-xs text-[#78866E]">
@@ -257,15 +258,17 @@ export function Header({ count: countProp }: { count?: number } = {}) {
             {/* Contact Information */}
             <div className="mt-8 rounded-lg bg-[#F3F5F0] p-4">
               <p className="text-sm leading-7 text-[#777A73]">
-                فساتين سهرة للتأجير، واختيار يليق بمناسبتكِ.
+                اكتشفي تشكيلة Twins Store من العبايات الخليجية، واختاري إطلالتكِ المفضلة.
               </p>
 
               <a
-                href="tel:01032693166"
+                href="https://wa.me/message/QUUVANWQTV7QB1"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-2 text-sm text-[#292B27]"
               >
                 <Phone className="size-4 text-[#8D9B83]" />
-                01032693166
+                تواصلي معنا عبر واتساب
               </a>
             </div>
           </aside>
@@ -279,7 +282,6 @@ export function Header({ count: countProp }: { count?: number } = {}) {
    Footer
 ========================= */
 
-
 export function Footer() {
   return (
     <footer
@@ -290,57 +292,45 @@ export function Footer() {
         {/* Brand */}
         <div className="border-b border-white/10 pb-7 lg:border-0 lg:pb-0">
           <Link href="/" className="inline-flex items-center gap-3">
-           
-
             <span>
               <span className="block font-serif text-2xl tracking-wide">
-                Hager 
+                TWINS
               </span>
               <span className="mt-1 block text-[10px] tracking-[0.2em] text-white/45">
-                YOUR SPECIAL MOMENT
+                STORE
               </span>
             </span>
           </Link>
 
           <p className="mt-4 max-w-sm text-sm leading-7 text-white/60">
-            فساتين سهرة للتأجير، واختيار يليق بمناسبتكِ.
-            اكتشفي مجموعتنا واختاري إطلالتكِ القادمة.
+            عبايات خليجية تجمع بين الأناقة والاحتشام.
+            اكتشفي تشكيلتنا واختاري إطلالتكِ المفضلة.
           </p>
 
-         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-  <a
-    href="https://www.instagram.com/hager_elhennawy/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Instagram"
-    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/75 transition hover:border-[#AEBBA5] hover:bg-[#AEBBA5] hover:text-[#292B27]"
-  >
-    <FaInstagram className="size-4" />
-  </a>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://www.instagram.com/twins__store_0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/75 transition hover:border-[#AEBBA5] hover:bg-[#AEBBA5] hover:text-[#292B27]"
+            >
+              <FaInstagram className="size-4" />
+            </a>
 
-  <a
-    href="https://www.threads.com/@hager_dresses"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Threads"
-    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-sm font-semibold text-white/75 transition hover:border-[#AEBBA5] hover:bg-[#AEBBA5] hover:text-[#292B27]"
-  >
-    @
-  </a>
-
-  <a
-    href="https://wa.me/201032693166"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp"
-    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-sm text-white/75 transition hover:border-[#AEBBA5] hover:bg-[#AEBBA5] hover:text-[#292B27]"
-  >
-    WA
-  </a>
-</div>
+            <a
+              href="https://wa.me/message/QUUVANWQTV7QB1"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-sm text-white/75 transition hover:border-[#AEBBA5] hover:bg-[#AEBBA5] hover:text-[#292B27]"
+            >
+              WA
+            </a>
+          </div>
         </div>
 
-        {/* Mobile: two columns | Desktop: three columns */}
+        {/* Links and Contact */}
         <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-8 lg:mt-0 lg:grid-cols-3 lg:gap-12">
           {/* Quick Links */}
           <nav className="flex min-w-0 flex-col items-start gap-4 text-sm text-white/65">
@@ -349,10 +339,10 @@ export function Footer() {
             </h2>
 
             <Link
-              href="/dresses"
+              href="/abayas"
               className="transition-colors hover:text-[#AEBBA5]"
             >
-              جميع الفساتين
+              جميع العبايات
             </Link>
 
             <Link
@@ -363,10 +353,10 @@ export function Footer() {
             </Link>
 
             <Link
-              href="/booking"
+              href="/cart"
               className="transition-colors hover:text-[#AEBBA5]"
             >
-              قائمة الحجز
+              سلة التسوق
             </Link>
 
             <Link
@@ -377,57 +367,65 @@ export function Footer() {
             </Link>
 
             <Link
-              href="/rental-policy"
+              href="/contact"
               className="transition-colors hover:text-[#AEBBA5]"
             >
-              سياسة التأجير
+              تواصلي معنا
             </Link>
           </nav>
 
           {/* Contact */}
           <div className="flex min-w-0 flex-col items-start gap-4 text-sm text-white/65">
             <h2 className="mb-1 text-base font-semibold text-white">
-              فروعنا
+              تواصلي معنا
             </h2>
 
             <div className="w-full">
-              <p className="font-medium text-[#AEBBA5]">الحي الخامس</p>
-              <p className="mt-2 text-xs leading-6 text-white/55 sm:text-sm">
-                ٦ أكتوبر، محور الكفراوي
+              <p className="font-medium text-[#AEBBA5]">
+                Twins Store
               </p>
-             
+              <p className="mt-2 text-xs leading-6 text-white/55 sm:text-sm">
+                متجر سوداني يوفر عبايات خليجية في مصر.
+              </p>
             </div>
 
-            <div className="w-full border-t border-white/10 pt-4">
-              <p className="font-medium text-[#AEBBA5]">الحي الرابع</p>
-              <p className="mt-2 text-xs leading-6 text-white/55 sm:text-sm">
-                ٦ أكتوبر، شارع مسجد الخلفاء
-              </p>
-              
-            </div>
+            <a
+              href="https://wa.me/message/QUUVANWQTV7QB1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs transition-colors hover:text-[#AEBBA5] sm:text-sm"
+            >
+              واتساب: +249994697684
+            </a>
 
-            
+            <a
+              href="https://www.instagram.com/twins__store_0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs transition-colors hover:text-[#AEBBA5] sm:text-sm"
+            >
+              Instagram: @twins__store_0
+            </a>
           </div>
         </div>
 
         {/* Copyright */}
         <div className="mt-9 border-t border-white/10 pt-5 text-center sm:flex sm:items-center sm:justify-between sm:text-right">
           <p className="text-[11px] leading-6 text-white/40 sm:text-xs">
-            © {new Date().getFullYear()} هاجر دريسز. جميع الحقوق محفوظة.
+            © {new Date().getFullYear()} Twins Store. جميع الحقوق محفوظة.
           </p>
 
           <Link
             href="/"
             className="mt-2 inline-block text-[11px] text-white/40 transition hover:text-[#AEBBA5] sm:mt-0 sm:text-xs"
           >
-            صُمم بعناية لإطلالة تستحق
+            أناقتك تبدأ من التفاصيل
           </Link>
         </div>
       </div>
     </footer>
   );
 }
-
 
 /* =========================
    Page Intro

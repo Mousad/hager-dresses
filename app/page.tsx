@@ -21,22 +21,24 @@ import { categories, dresses } from "@/lib/dresses";
 const features = [
   {
     icon: HeartHandshake,
-    title: "خدمة تهتم بيكِ",
-    description: "نساعدك تختاري الفستان المناسب ليومك المميز",
+    title: "اختيارات تناسبك",
+    description: "تشكيلة متنوعة من العبايات لتناسب ذوقك وإطلالتك",
   },
   {
     icon: ShieldCheck,
-    title: "ثقة وراحة",
-    description: "تجربة حجز واضحة واهتمام بكل التفاصيل",
+    title: "تجربة تسوق سهلة",
+    description: "تواصلي معنا بسهولة للاستفسار والطلب",
   },
   {
     icon: Gem,
-    title: "جودة وأناقة",
-    description: "فساتين مختارة بعناية لإطلالة تليق بيكِ",
+    title: "أناقة خليجية",
+    description: "عبايات مختارة بعناية تجمع بين الأناقة والاحتشام",
   },
 ];
 
 const PRODUCTS_PER_PAGE = 6;
+
+const WHATSAPP_LINK = "https://wa.me/message/QUUVANWQTV7QB1";
 
 export default function Home() {
   const { count } = useBooking();
@@ -44,18 +46,14 @@ export default function Home() {
   const [activeCategory, setActiveCategory] = useState("الكل");
   const [currentPage, setCurrentPage] = useState(1);
 
-  const [selectedGalleryImage, setSelectedGalleryImage] = useState<{
-    src: string;
-    alt: string;
-  } | null>(null);
-
-  // ترتيب ثابت للفساتين لتجنب اختلاف HTML بين السيرفر والمتصفح
-  const mixedDresses = dresses;
+  // استخدام صور المنتجات الموجودة في ملف البيانات
+  const heroImage = dresses[0]?.image;
+  const aboutImage = dresses[1]?.image || heroImage;
 
   const filteredDresses =
     activeCategory === "الكل"
-      ? mixedDresses
-      : mixedDresses.filter(
+      ? dresses
+      : dresses.filter(
           (dress) => dress.category === activeCategory
         );
 
@@ -84,54 +82,64 @@ export default function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative min-h-[560px] overflow-hidden bg-white text-white">
-          <Image
-            src="/images/hager-hero.png"
-            alt="إطلالة من مجموعة هاجر دريسز"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-75"
-          />
+       
+<section className="relative min-h-[560px] overflow-hidden bg-[#292B27] text-white">
+  <video
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="metadata"
+    poster={heroImage}
+    className="absolute inset-0 h-full w-full object-cover opacity-75"
+  >
+    <source src="/twins-hero.mp4" type="video/mp4" />
+  </video>
 
-          <div className="absolute inset-0 bg-[#292B27]/35" />
+  <div className="absolute inset-0 bg-[#292B27]/45" />
 
-          <div className="relative mx-auto flex min-h-[620px] max-w-7xl items-end px-5 pb-16 lg:items-center lg:px-10 lg:pb-0">
-            <div className="max-w-lg">
-              <h1 className="font-serif text-5xl leading-[1.18] lg:text-7xl">
-                إطلالتكِ
-                <br />
-                المميزة تبدأ من هنا
-              </h1>
+  <div className="relative mx-auto flex min-h-[620px] max-w-7xl items-end px-5 pb-16 lg:items-center lg:px-10 lg:pb-0">
+    <div className="max-w-lg">
+      <span className="mb-5 block text-xs tracking-[.3em] text-white/75">
+        TWINS STORE
+      </span>
 
-              <p className="mt-6 leading-8 text-white/85">
-                اكتشفي فساتين السهرة واختاري الإطلالة المناسبة لأجمل مناسباتكِ.
-              </p>
+      <h1 className="font-serif text-5xl leading-[1.18] lg:text-7xl">
+        أناقتكِ
+        <br />
+        تبدأ من التفاصيل
+      </h1>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/dresses"
-                  className="bg-white px-6 py-3 text-sm text-[#292B27] transition-colors hover:bg-[#F3F5F0]"
-                >
-                  اكتشفي الفساتين
-                  <ArrowLeft className="mr-2 inline size-4" />
-                </Link>
+      <p className="mt-6 leading-8 text-white/85">
+        اكتشفي تشكيلتنا من العبايات الخليجية، واختاري
+        إطلالة تجمع بين الأناقة والاحتشام.
+      </p>
 
-                <Link
-                  href="/booking"
-                  className="border border-white/60 px-6 py-3 text-sm transition-colors hover:bg-white/10"
-                >
-                  احجزي فستانكِ
-                  {count > 0 && (
-                    <span className="mr-2 inline-flex size-5 items-center justify-center rounded-full bg-[#8D9B83] text-xs text-white">
-                      {count}
-                    </span>
-                  )}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link
+          href="/abayas"
+          className="bg-white px-6 py-3 text-sm text-[#292B27] transition-colors hover:bg-[#F3F5F0]"
+        >
+          اكتشفي العبايات
+          <ArrowLeft className="mr-2 inline size-4" />
+        </Link>
+
+        <Link
+          href="/cart"
+          className="border border-white/60 px-6 py-3 text-sm transition-colors hover:bg-white/10"
+        >
+          سلة التسوق
+          {count > 0 && (
+            <span className="mr-2 inline-flex size-5 items-center justify-center rounded-full bg-[#8D9B83] text-xs text-white">
+              {count}
+            </span>
+          )}
+        </Link>
+      </div>
+    </div>
+  </div>
+</section>
+
 
         {/* Trust Features */}
         <section
@@ -172,7 +180,7 @@ export default function Home() {
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
               <h2 className="mt-3 font-serif text-3xl sm:text-4xl">
-                التصنيفات
+                تسوّقي حسب القسم
               </h2>
             </div>
 
@@ -180,7 +188,7 @@ export default function Home() {
               href="/categories"
               className="shrink-0 text-sm underline underline-offset-4 transition-colors hover:text-[#8D9B83]"
             >
-              الكل
+              جميع الأقسام
             </Link>
           </div>
 
@@ -189,7 +197,7 @@ export default function Home() {
               <Link
                 href={`/categories/${category.slug}`}
                 key={category.slug}
-                className="group relative aspect-[.8] overflow-hidden"
+                className="group relative aspect-[.8] overflow-hidden bg-[#FFFFFF]"
               >
                 <Image
                   src={category.image}
@@ -201,17 +209,24 @@ export default function Home() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
 
-                <p className="absolute bottom-5 right-5 font-serif text-xl text-white sm:text-2xl">
-                  {category.name}
-                </p>
+                <div className="absolute bottom-5 right-5 left-3">
+                  <p className="font-serif text-xl text-white sm:text-2xl">
+                    {category.name}
+                  </p>
+
+                  <span className="mt-2 inline-flex items-center gap-2 text-xs text-white/85">
+                    اكتشفي القسم
+                    <ArrowLeft className="size-3" />
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
         </section>
 
-        {/* Featured Dresses */}
+        {/* Featured Abayas */}
         <section
-          id="featured-dresses"
+          id="featured-abayas"
           dir="rtl"
           className="bg-white px-5 py-16 lg:px-10 lg:py-24"
         >
@@ -221,13 +236,17 @@ export default function Home() {
                 <h2 className="mt-3 font-serif text-3xl sm:text-4xl">
                   اختيارات مميزة
                 </h2>
+
+                <p className="mt-3 text-sm leading-7 text-[#777A73]">
+                  اكتشفي قطعاً مميزة من مجموعة Twins Store.
+                </p>
               </div>
 
               <Link
-                href="/dresses"
+                href="/abayas"
                 className="w-fit shrink-0 text-sm underline underline-offset-8 transition-colors hover:text-[#8D9B83]"
               >
-                كل المجموعة
+                جميع العبايات
               </Link>
             </div>
 
@@ -255,7 +274,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Dresses Grid */}
+            {/* Abayas Grid */}
             {visibleDresses.length > 0 ? (
               <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-3">
                 {visibleDresses.map((dress) => (
@@ -265,11 +284,11 @@ export default function Home() {
             ) : (
               <div className="mt-8 flex min-h-48 flex-col items-center justify-center bg-white px-5 text-center">
                 <p className="font-serif text-xl">
-                  لا توجد فساتين في هذا التصنيف
+                  لا توجد عبايات في هذا القسم
                 </p>
 
                 <p className="mt-2 text-sm text-[#777A73]">
-                  جرّبي اختيار تصنيف آخر لمشاهدة الفساتين المتاحة.
+                  جرّبي اختيار قسم آخر لمشاهدة العبايات.
                 </p>
 
                 <button
@@ -277,7 +296,7 @@ export default function Home() {
                   onClick={() => handleCategoryChange("الكل")}
                   className="mt-4 text-sm text-[#8D9B83] underline underline-offset-4"
                 >
-                  عرض جميع الفساتين
+                  عرض جميع العبايات
                 </button>
               </div>
             )}
@@ -285,7 +304,7 @@ export default function Home() {
             {/* Pagination */}
             {totalPages > 1 && (
               <nav
-                aria-label="صفحات الفساتين"
+                aria-label="صفحات العبايات"
                 className="mt-12 flex flex-wrap items-center justify-center gap-2"
               >
                 <button
@@ -295,7 +314,7 @@ export default function Home() {
                   }
                   disabled={safeCurrentPage === 1}
                   aria-label="الصفحة السابقة"
-                  className="flex size-10 items-center justify-center border border-[#DDE1D8] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
+                  className="flex size-10 items-center justify-center border border-[#FFFFFF] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <ChevronRight className="size-4" />
                 </button>
@@ -352,38 +371,43 @@ export default function Home() {
                   filteredDresses.length
                 )}
                 {" من "}
-                {filteredDresses.length} فستان
+                {filteredDresses.length} عباية
               </p>
             )}
           </div>
         </section>
 
-        {/* About Atelier Section */}
+        {/* About Twins Store */}
         <section className="mx-auto max-w-7xl px-5 py-12 lg:px-10 lg:py-20">
           <div className="relative min-h-[480px] overflow-hidden bg-[#292B27] lg:min-h-[600px]">
-            <Image
-              src="/images/dress-black.png"
-              alt="تفاصيل فستان من هاجر دريسز"
-              fill
-              sizes="(max-width: 768px) 100vw, 1200px"
-              className="object-cover object-center"
-            />
+            {aboutImage && (
+              <Image
+                src={aboutImage}
+                alt="عباية من مجموعة Twins Store"
+                fill
+                sizes="(max-width: 768px) 100vw, 1200px"
+                className="object-cover object-center"
+              />
+            )}
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
 
             <div className="absolute inset-0 flex items-end p-6 sm:p-10 lg:p-16">
               <div className="max-w-xl text-white">
                 <span className="text-xs tracking-[.2em] text-[#D5DDCE]">
-                  عن الأتيليه
+                  TWINS STORE
                 </span>
 
                 <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl lg:text-6xl">
-                  أناقتكِ تستحق الاختيار بعناية
+                  تفاصيل صغيرة
+                  <br />
+                  تصنع أناقة مختلفة
                 </h2>
 
                 <p className="mt-5 max-w-md text-sm leading-8 text-white/85 sm:text-base">
-                  اكتشفي مجموعة من فساتين السهرة، واختاري ما يناسب ذوقكِ
-                  ومناسبتكِ.
+                  متجر سوداني يوفر عبايات خليجية في مصر.
+                  نختار لكِ قطعاً تجمع بين الذوق الخليجي والأناقة
+                  التي تبحثين عنها.
                 </p>
 
                 <Link
@@ -398,20 +422,23 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Mobile Dress Carousel */}
+        {/* Mobile Abaya Carousel */}
         {visibleDresses.length > 0 && (
           <section
             dir="rtl"
             className="bg-white px-5 pb-12 sm:hidden"
-            aria-label="فساتين مقترحة"
+            aria-label="عبايات مقترحة"
           >
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-serif text-xl">اكتشفي المزيد</h2>
+              <h2 className="font-serif text-xl">
+                اكتشفي المزيد
+              </h2>
+
               <Link
-                href="/dresses"
+                href="/abayas"
                 className="text-xs text-[#8D9B83] underline underline-offset-4"
               >
-                كل الفساتين
+                كل العبايات
               </Link>
             </div>
 
@@ -428,98 +455,32 @@ export default function Home() {
           </section>
         )}
 
-        {/* Image Lightbox */}
-        {selectedGalleryImage && (
-          <div
-            dir="rtl"
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedGalleryImage.alt}
-            onClick={() => setSelectedGalleryImage(null)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                setSelectedGalleryImage(null);
-              }
-            }}
-            tabIndex={-1}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
-          >
-            <button
-              type="button"
-              aria-label="إغلاق الصورة"
-              onClick={() => setSelectedGalleryImage(null)}
-              className="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white transition-colors hover:bg-white/15"
-            >
-              <span className="text-2xl leading-none">×</span>
-            </button>
-
-            <div
-              className="relative h-[80vh] w-full max-w-4xl"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <Image
-                src={selectedGalleryImage.src}
-                alt={selectedGalleryImage.alt}
-                fill
-                sizes="(max-width: 768px) 100vw, 900px"
-                className="object-contain"
-              />
-            </div>
-          </div>
-        )}
-
-        {/* Google Maps */}
-        <section
-          id="location"
-          dir="rtl"
-          className="bg-white px-4 py-16 md:px-8"
-        >
-          <div className="mx-auto max-w-7xl">
-            <div className="mb-8 text-center">
-              <h2 className="text-3xl font-bold text-[#292B27] md:text-4xl">
-                موقعنا
-              </h2>
-
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-gray-600 md:text-base">
-                يسعدنا زيارتك لاختيار فستانك المناسب وتجربته في الأتيليه.
-                شوفي موقعنا على الخريطة وسهّلي وصولك لينا.
-              </p>
-            </div>
-
-            <div className="overflow-hidden rounded-3xl border border-[#8D9B83]/20 bg-white shadow-sm">
-              <iframe
-                title="موقع هاجر دريسز على خرائط جوجل"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6914.279976524641!2d30.931293703615673!3d29.94665177069492!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14585500086f2765%3A0xec2af2532a012a25!2sHager%20dresses!5e0!3m2!1sar!2seg!4v1792841242410!5m2!1sar!2seg"
-                className="h-[300px] w-full border-0 md:h-[420px]"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Social Media Section */}
+        {/* WhatsApp Contact */}
         <section
           dir="rtl"
           className="bg-white px-4 py-14 md:py-20"
         >
           <div className="mx-auto max-w-5xl text-center">
+            <span className="text-xs tracking-[.2em] text-[#8D9B83]">
+              WE ARE HERE FOR YOU
+            </span>
+
             <h2 className="mt-3 text-2xl font-bold text-[#292B27] md:text-4xl">
-              تابعينا على
+              اختاري عبايتك وتواصلي معنا
             </h2>
 
             <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-gray-500 md:text-base">
-              شوفي أحدث الفساتين، وتابعي جديدنا، وتواصلي معانا بسهولة.
+              للاستفسار عن الموديلات والأسعار والمقاسات والتوفر،
+              يسعدنا استقبال رسائلك عبر واتساب أو إنستغرام.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <a
-                href="https://www.instagram.com/YOUR_INSTAGRAM/"
+                href="https://www.instagram.com/twins__store_0/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="تابعينا على إنستغرام"
-                className="group flex h-16 w-16 items-center justify-center rounded-2xl border border-[#8D9B83]/20 bg-[#f3f5f0] text-[#8D9B83] transition-all duration-300 hover:-translate-y-1 hover:bg-[#8D9B83] hover:text-white hover:shadow-lg md:h-20 md:w-20"
+                className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#8D9B83]/20 bg-[#F3F5F0] text-[#8D9B83] transition-all duration-300 hover:-translate-y-1 hover:bg-[#8D9B83] hover:text-white hover:shadow-lg md:h-20 md:w-20"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -530,32 +491,22 @@ export default function Home() {
                 >
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  />
                 </svg>
               </a>
 
               <a
-                href="https://www.facebook.com/YOUR_FACEBOOK/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="تابعينا على فيسبوك"
-                className="group flex h-16 w-16 items-center justify-center rounded-2xl border border-[#8D9B83]/20 bg-[#f3f5f0] text-[#8D9B83] transition-all duration-300 hover:-translate-y-1 hover:bg-[#8D9B83] hover:text-white hover:shadow-lg md:h-20 md:w-20"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="h-7 w-7 md:h-8 md:w-8"
-                >
-                  <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.8H7V13h2.8v8h3.7Z" />
-                </svg>
-              </a>
-
-              <a
-                href="https://wa.me/201032693166"
+                href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="تواصلي معنا على واتساب"
-                className="group flex h-16 w-16 items-center justify-center rounded-2xl border border-[#8D9B83]/20 bg-[#f3f5f0] text-[#8D9B83] transition-all duration-300 hover:-translate-y-1 hover:bg-[#8D9B83] hover:text-white hover:shadow-lg md:h-20 md:w-20"
+                className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#8D9B83]/20 bg-[#F3F5F0] text-[#8D9B83] transition-all duration-300 hover:-translate-y-1 hover:bg-[#8D9B83] hover:text-white hover:shadow-lg md:h-20 md:w-20"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -571,6 +522,16 @@ export default function Home() {
                 </svg>
               </a>
             </div>
+
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center justify-center bg-[#8D9B83] px-8 py-3.5 text-sm text-white transition-colors hover:bg-[#75846B]"
+            >
+              تواصلي معنا عبر واتساب
+              <ArrowLeft className="mr-2 size-4" />
+            </a>
           </div>
         </section>
       </main>

@@ -16,6 +16,9 @@ export type Dress = {
   featured: boolean;
 };
 
+// الاسم الجديد للنوع مع الحفاظ على التوافق مع الملفات القديمة
+export type Abaya = Dress;
+
 export type Category = {
   slug: string;
   name: string;
@@ -25,258 +28,164 @@ export type Category = {
 
 export const categories: Category[] = [
   {
-    slug: "فساتين-سهرة",
-    name: "فساتين سهرة",
-    description: "إطلالات لافتة للمناسبات المسائية والاحتفالات الخاصة.",
-    image: "/images/dress-emerald.png",
+    slug: "black-abayas",
+    name: "عبايات سوداء",
+    description: "عبايات خليجية سوداء بتصاميم أنيقة وتفاصيل راقية.",
+    image: "https://i.pinimg.com/736x/af/7a/97/af7a97a85d2327f9342b30957bc12fd4.jpg",
   },
   {
-    slug: "فساتين-ناعمة",
-    name: "فساتين ناعمة",
-    description: "قصات رقيقة وتفاصيل هادئة للحظات التي تستحق أناقة بسيطة.",
-    image: "/images/dress-rose.png",
+    slug: "colored-abayas",
+    name: "عبايات ملونة",
+    description: "تشكيلة من الألوان الهادئة والتصاميم العصرية.",
+    image: "https://i.pinimg.com/736x/d1/2d/89/d12d89400e92bf46f0b67ccdc01eb64f.jpg",
   },
   {
-    slug: "فساتين-كلاسيكية",
-    name: "فساتين كلاسيكية",
-    description: "تصاميم خالدة تمنحك حضوراً أنيقاً في كل مناسبة.",
-    image: "/images/dress-black.png",
+    slug: "embroidered-abayas",
+    name: "عبايات مطرزة",
+    description: "تفاصيل وتطريزات تضيف لمسة من الفخامة والأناقة.",
+    image: "/images/abayas/category-embroidered.jpg",
   },
   {
-    slug: "فساتين-للمناسبات",
-    name: "فساتين للمناسبات",
-    description: "مجموعة منتقاة لاختيار إطلالتكِ القادمة بثقة.",
-    image: "/images/hager-hero.png",
+    slug: "luxury-abayas",
+    name: "عبايات فاخرة",
+    description: "اختيارات مميزة للمناسبات والإطلالات الخاصة.",
+    image: "/images/abayas/category-luxury.jpg",
   },
 ];
 
 /* =================================================
-   المنتجات
-   أضف رابط الصورة مكان IMAGE_URL
+   منتجات Twins Store
+   الأسعار والمقاسات والألوان تُضاف بعد
+   استلام بيانات المنتجات الفعلية من المتجر.
 ================================================= */
 
-const dressData = [
-  // القسم الأول: فساتين سهرة (6 منتجات)
+const abayaData = [
+  // القسم الأول: العبايات السوداء
   {
-    slug: "ليلة-الزمرد",
-    name: "ليلة الزمرد",
-    category: "فساتين سهرة",
-    image: "https://i.pinimg.com/736x/c2/e1/02/c2e1022a9f89d2891b6e63e72e8308e8.jpg",
-    description: "فستان سهرة بلون زمردي جذاب، لإطلالة راقية تلفت الأنظار.",
-    price: 1800,
+    slug: "classic-black",
+    name: "العباية الكلاسيكية",
+    category: "عبايات سوداء",
+    image: "https://i.pinimg.com/1200x/6c/5d/a5/6c5da58b4333166a45e1bf4c1a60b83c.jpg",
+    description: "عباية خليجية سوداء بتصميم كلاسيكي أنيق يناسب مختلف الإطلالات.",
     featured: true,
   },
   {
-    slug: "بريق-الليل",
-    name: "بريق الليل",
-    category: "فساتين سهرة",
-    image: "https://i.pinimg.com/1200x/69/45/b1/6945b14ef12f595deb842c5513d2999c.jpg",
-    description: "تصميم أنيق بتفاصيل لامعة يناسب الأمسيات والمناسبات الخاصة.",
-    price: 1950,
+    slug: "royal-black",
+    name: "العباية الملكية",
+    category: "عبايات سوداء",
+    image: "https://i.pinimg.com/1200x/e5/fa/93/e5fa939d7c3a5a5fb2cb04f498734a5c.jpg",
+    description: "تصميم أنيق يجمع بين البساطة والحضور الراقي.",
     featured: true,
   },
   {
-    slug: "سحر-السهرة",
-    name: "سحر السهرة",
-    category: "فساتين سهرة",
-    image: "https://i.pinimg.com/1200x/05/a3/3f/05a33fdc2928ee74bd252fe8f0a8ac00.jpg",
-    description: "فستان أنثوي بقصة مميزة تمنحك حضوراً استثنائياً.",
-    price: 2100,
+    slug: "elegant-black",
+    name: "أناقة الأسود",
+    category: "عبايات سوداء",
+    image: "https://i.pinimg.com/1200x/f8/fd/40/f8fd400baaf543547b65ca7c68742457.jpg",
+    description: "عباية سوداء بإطلالة خليجية مميزة.",
     featured: true,
   },
   {
-    slug: "وهج-المساء",
-    name: "وهج المساء",
-    category: "فساتين سهرة",
-    image: "https://i.pinimg.com/736x/dd/6b/44/dd6b44aee0b642f32b9c54d7a8828a94.jpg",
-    description: "إطلالة مسائية فاخرة بتفاصيل تجمع بين البساطة والرقي.",
-    price: 2250,
-    featured: true,
-  },
-  {
-    slug: "نجمة-المناسبة",
-    name: "نجمة المناسبة",
-    category: "فساتين سهرة",
-    image: "https://i.pinimg.com/736x/cf/6a/a3/cf6aa3da07f8abfbf8cebd560ad41fb3.jpg",
-    description: "فستان مميز للمناسبات التي تستحق إطلالة لا تُنسى.",
-    price: 2400,
-    featured: true,
-  },
-  {
-    slug: "ملكية-الأسود",
-    name: "ملكية الأسود",
-    category: "فساتين سهرة",
-    image: "https://i.pinimg.com/736x/db/19/fc/db19fc5d736ba9ef749083f73b4e51df.jpg",
-    description: "فستان سهرة أسود بطابع كلاسيكي أنيق.",
-    price: 2550,
+    slug: "elegant-black",
+    name: "أناقة الأسود",
+    category: "عبايات سوداء",
+    image: "https://i.pinimg.com/1200x/f8/fd/40/f8fd400baaf543547b65ca7c68742457.jpg",
+    description: "عباية سوداء بإطلالة خليجية مميزة.",
     featured: true,
   },
 
-  // القسم الثاني: فساتين ناعمة (6 منتجات)
+  // القسم الثاني: العبايات الملونة
   {
-    slug: "سكون-الورد",
-    name: "سكون الورد",
-    category: "فساتين ناعمة",
-    image: "https://i.pinimg.com/1200x/9e/83/df/9e83df3b6fe01b533bd812e691c0e436.jpg",
-    description: "فستان ناعم بألوان هادئة وقصة انسيابية أنثوية.",
-    price: 1800,
+    slug: "soft-beige",
+    name: "البيج الهادئ",
+    category: "عبايات ملونة",
+    image: "https://i.pinimg.com/736x/46/86/f6/4686f6f09dd2f4a6f4b4f6d9212883e1.jpg",
+    description: "عباية بدرجة البيج الهادئة لإطلالة عصرية وأنيقة.",
     featured: true,
   },
   {
-    slug: "نسمة-عاجية",
-    name: "نسمة عاجية",
-    category: "فساتين ناعمة",
-    image: "https://i.pinimg.com/736x/92/53/8b/92538b8016616f9429a523b9ff212e02.jpg",
-    description: "تصميم رقيق بدرجات عاجية لإطلالة بسيطة وأنيقة.",
-    price: 1950,
+    slug: "warm-brown",
+    name: "البني الدافئ",
+    category: "عبايات ملونة",
+    image: "https://i.pinimg.com/1200x/77/3f/06/773f067dc8cc61ebfc5c9a01726d1a23.jpg",
+    description: "تصميم بلون بني أنيق لمحبات الألوان الراقية.",
     featured: true,
   },
   {
-    slug: "وردة-الصباح",
-    name: "وردة الصباح",
-    category: "فساتين ناعمة",
-    image: "https://i.pinimg.com/736x/ff/90/da/ff90da51b8e50b39b7ad1ae0fb5e5cea.jpg",
-    description: "فستان بتفاصيل ناعمة يناسب المناسبات النهارية والخاصة.",
-    price: 2100,
+    slug: "soft-grey",
+    name: "الرمادي الناعم",
+    category: "عبايات ملونة",
+    image: "https://i.pinimg.com/736x/00/71/8e/00718e747a4d2f988aeca9a1dd204183.jpg",
+    description: "عباية بلون هادئ تجمع بين الراحة والأناقة.",
     featured: true,
   },
   {
-    slug: "لمسة-وردية",
-    name: "لمسة وردية",
-    category: "فساتين ناعمة",
-    image: "https://i.pinimg.com/736x/03/da/46/03da463b4534eae1703da3064dd2599d.jpg",
-    description: "درجة وردية رقيقة مع تصميم مريح وأنيق.",
-    price: 2250,
-    featured: true,
-  },
-  {
-    slug: "هدوء-الحرير",
-    name: "هدوء الحرير",
-    category: "فساتين ناعمة",
-    image: "https://i.pinimg.com/1200x/9e/83/df/9e83df3b6fe01b533bd812e691c0e436.jpg",
-    description: "إطلالة هادئة بتفاصيل ناعمة ولمسات أنثوية.",
-    price: 2400,
-    featured: true,
-  },
-  {
-    slug: "حلم-ناعم",
-    name: "حلم ناعم",
-    category: "فساتين ناعمة",
-    image: "https://i.pinimg.com/1200x/78/9e/92/789e92834f4548c0a8928062a0644ba2.jpg",
-    description: "قصة انسيابية أنيقة لمحبات الإطلالات الرقيقة.",
-    price: 2550,
+    slug: "soft-grey",
+    name: "الرمادي الناعم",
+    category: "عبايات ملونة",
+    image: "https://i.pinimg.com/1200x/84/b6/09/84b609040250e8270ed47ac4bd824114.jpg",
+    description: "عباية بلون هادئ تجمع بين الراحة والأناقة.",
     featured: true,
   },
 
-  // القسم الثالث: فساتين كلاسيكية (6 منتجات)
+  // القسم الثالث: العبايات المطرزة
   {
-    slug: "المساء-الأسود",
-    name: "المساء الأسود",
-    category: "فساتين كلاسيكية",
-    image: "https://i.pinimg.com/736x/db/19/fc/db19fc5d736ba9ef749083f73b4e51df.jpg",
-    description: "فستان أسود كلاسيكي يناسب مختلف المناسبات.",
-    price: 1800,
+    slug: "golden-embroidery",
+    name: "لمسة ذهبية",
+    category: "عبايات مطرزة",
+    image: "https://i.pinimg.com/736x/6c/4c/b2/6c4cb2d7d2256af33bd3ff6503266500.jpg",
+    description: "عباية بتفاصيل تطريز تضيف لمسة فاخرة للتصميم.",
     featured: true,
   },
   {
-    slug: "رقي-عاجي",
-    name: "رقي عاجي",
-    category: "فساتين كلاسيكية",
-    image: "https://i.pinimg.com/1200x/aa/c8/3a/aac83ad213e534d242aae50c44663636.jpg",
-    description: "تصميم راقٍ بدرجة عاجية وقصة خالدة.",
-    price: 1950,
+    slug: "golden-embroidery",
+    name: "لمسة ذهبية",
+    category: "عبايات مطرزة",
+    image: "https://i.pinimg.com/736x/72/95/91/729591c42dd4051e7cb6d4b16a0519b5.jpg",
+    description: "عباية بتفاصيل تطريز تضيف لمسة فاخرة للتصميم.",
+    featured: true,
+  },
+ 
+  {
+    slug: "elegant-details",
+    name: "تفاصيل أنيقة",
+    category: "عبايات مطرزة",
+    image: "https://i.pinimg.com/736x/2b/bd/c7/2bbdc7cf56b8d3f84d9de02ce2ac5d90.jpg",
+    description: "تصميم يتميز بتفاصيل دقيقة ولمسات أنثوية راقية.",
     featured: true,
   },
   {
-    slug: "أناقة-خالدة",
-    name: "أناقة خالدة",
-    category: "فساتين كلاسيكية",
-    image: "https://www.marfoli.com/cdn/shop/files/12885cfff474b68e586420d58757743b.jpg?v=1751553401&width=832",
-    description: "فستان يجمع بين التصميم الكلاسيكي والتفاصيل الراقية.",
-    price: 2100,
+    slug: "classic-embroidery",
+    name: "التطريز الكلاسيكي",
+    category: "عبايات مطرزة",
+    image: "https://i.pinimg.com/736x/c3/d8/60/c3d8603e897a242be9ac95dda4cc7d1b.jpg",
+    description: "عباية بتفاصيل مستوحاة من الأناقة الخليجية.",
+    featured: true,
+  },
+
+  // القسم الرابع: العبايات الفاخرة
+  {
+    slug: "luxury-touch",
+    name: "لمسة فخامة",
+    category: "عبايات فاخرة",
+    image: "/images/abayas/abaya-10.jpg",
+    description: "تصميم مميز لإطلالة راقية في المناسبات الخاصة.",
     featured: true,
   },
   {
-    slug: "ظل-أنيق",
-    name: "ظل أنيق",
-    category: "فساتين كلاسيكية",
-    image: "https://i.pinimg.com/1200x/86/c0/b3/86c0b374ac0b89797f0592b77f3d5c01.jpg",
-    description: "قصة متوازنة تمنحك إطلالة كلاسيكية مميزة.",
-    price: 2250,
+    slug: "evening-elegance",
+    name: "أناقة المساء",
+    category: "عبايات فاخرة",
+    image: "/images/abayas/abaya-11.jpg",
+    description: "عباية أنيقة تناسب الأمسيات والإطلالات المميزة.",
     featured: true,
   },
   {
-    slug: "سحر-العاج",
-    name: "سحر العاج",
-    category: "فساتين كلاسيكية",
-    image: "https://i.pinimg.com/736x/a6/bb/29/a6bb29b0e708e8d8d4e35bb601e293bd.jpg",
-    description: "تصميم هادئ بتفاصيل أنيقة لا تتأثر بالموضة.",
-    price: 2400,
-    featured: true,
-  },
-  {
-    slug: "توقيع-الأناقة",
+    slug: "signature-abaya",
     name: "توقيع الأناقة",
-    category: "فساتين كلاسيكية",
-    image: "https://i.pinimg.com/1200x/99/d2/3a/99d23a3a115198eb5a083faadd9f17f9.jpg",
-    description: "فستان كلاسيكي يمنحك حضوراً راقياً في كل مناسبة.",
-    price: 2550,
-    featured: true,
-  },
-
-  // القسم الرابع: فساتين للمناسبات (6 منتجات)
-  {
-    slug: "وهج-السهرة",
-    name: "وهج السهرة",
-    category: "فساتين للمناسبات",
-    image: "https://i.pinimg.com/1200x/2d/61/8a/2d618a0e4264d71592c611bc232578c9.jpg",
-    description: "فستان مميز للاحتفالات والمناسبات العائلية.",
-    price: 1800,
-    featured: true,
-  },
-  {
-    slug: "حكاية-المساء",
-    name: "حكاية المساء",
-    category: "فساتين للمناسبات",
-    image: "https://i.pinimg.com/1200x/9e/83/df/9e83df3b6fe01b533bd812e691c0e436.jpg",
-    description: "تصميم أنيق لإطلالة متكاملة في مناسبتك القادمة.",
-    price: 1950,
-    featured: true,
-  },
-  {
-    slug: "لمعة-هادئة",
-    name: "لمعة هادئة",
-    category: "فساتين للمناسبات",
-    image: "https://i.pinimg.com/1200x/b3/8b/64/b38b64f6e3cdb2769d411002775d912e.jpg",
-    description: "تفاصيل رقيقة تضيف لمسة من التألق لإطلالتك.",
-    price: 2100,
-    featured: true,
-  },
-  {
-    slug: "تفاصيل-مخملية",
-    name: "تفاصيل مخملية",
-    category: "فساتين للمناسبات",
-    image: "https://i.pinimg.com/736x/8a/b3/9c/8ab39cce973e60b506386214598c1ae1.jpg",
-    description: "فستان بتفاصيل فاخرة يناسب المناسبات المميزة.",
-    price: 2250,
-    featured: true,
-  },
-  {
-    slug: "نغمة-وردية",
-    name: "نغمة وردية",
-    category: "فساتين للمناسبات",
-    image: "https://i.pinimg.com/736x/27/44/d1/2744d145c4b9561b50d2c84b2266d1f2.jpg",
-    description: "إطلالة وردية أنيقة تضيف لمسة ناعمة إلى مناسبتك.",
-    price: 2400,
-    featured: true,
-  },
-  {
-    slug: "بريق-المناسبة",
-    name: "بريق المناسبة",
-    category: "فساتين للمناسبات",
-    image: "https://i.pinimg.com/1200x/d1/4a/3b/d14a3b95ff01ecfa13e03a538beefc9e.jpg",
-    description: "فستان مميز لإطلالة جذابة في احتفالاتك الخاصة.",
-    price: 2550,
+    category: "عبايات فاخرة",
+    image: "/images/abayas/abaya-12.jpg",
+    description: "اختيار مميز لمحبات التصاميم الخليجية الراقية.",
     featured: true,
   },
 ];
@@ -285,26 +194,37 @@ const dressData = [
    تجهيز بيانات المنتجات تلقائياً
 ================================================= */
 
-export const dresses: Dress[] = dressData.map((dress, index) => ({
-  ...dress,
-  id: `dress-${String(index + 1).padStart(3, "0")}`,
-  code: `HD-${String(index + 1).padStart(3, "0")}`,
-  images: [dress.image],
+export const abayas: Abaya[] = abayaData.map((abaya, index) => ({
+  ...abaya,
+  id: `abaya-${String(index + 1).padStart(3, "0")}`,
+  code: `TW-${String(index + 1).padStart(3, "0")}`,
+  images: [abaya.image],
   details:
-    "قطعة قابلة للتأجير من مجموعة هاجر دريسز. يرجى التواصل مع الأتيليه لتأكيد المقاس والتوفر وتفاصيل الحجز قبل اعتماد الطلب.",
-  sizes: ["36", "38", "40", "42"],
-  colors: ["زمردي", "أسود", "وردي هادئ"],
-  availability: "التوفر يحدد بعد مراجعة تاريخ المناسبة",
+    "قطعة من مجموعة Twins Store للعبايات الخليجية. لمعرفة المقاسات والألوان المتاحة وتأكيد السعر والتوفر، يرجى التواصل مع المتجر قبل إتمام الطلب.",
+  sizes: [],
+  colors: [],
+  availability: "يرجى التواصل لتأكيد التوفر",
 }));
 
+// الحفاظ على توافق الصفحات القديمة
+export const dresses: Dress[] = abayas;
+
+export function getAbaya(slug: string) {
+  return abayas.find((abaya) => abaya.slug === slug);
+}
+
 export function getDress(slug: string) {
-  return dresses.find((dress) => dress.slug === slug);
+  return getAbaya(slug);
 }
 
 export function getCategory(slug: string) {
   return categories.find((category) => category.slug === slug);
 }
 
+export function getAbayasByCategory(category: string) {
+  return abayas.filter((abaya) => abaya.category === category);
+}
+
 export function getDressesByCategory(category: string) {
-  return dresses.filter((dress) => dress.category === category);
+  return getAbayasByCategory(category);
 }
