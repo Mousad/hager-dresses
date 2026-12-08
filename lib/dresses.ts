@@ -39,18 +39,8 @@ export const categories: Category[] = [
     description: "تشكيلة من الألوان الهادئة والتصاميم العصرية.",
     image: "https://i.pinimg.com/736x/d1/2d/89/d12d89400e92bf46f0b67ccdc01eb64f.jpg",
   },
-  {
-    slug: "embroidered-abayas",
-    name: "عبايات مطرزة",
-    description: "تفاصيل وتطريزات تضيف لمسة من الفخامة والأناقة.",
-    image: "/images/abayas/category-embroidered.jpg",
-  },
-  {
-    slug: "luxury-abayas",
-    name: "عبايات فاخرة",
-    description: "اختيارات مميزة للمناسبات والإطلالات الخاصة.",
-    image: "/images/abayas/category-luxury.jpg",
-  },
+ 
+
 ];
 
 /* =================================================
